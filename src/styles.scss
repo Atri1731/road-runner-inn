@@ -1,55 +1,16 @@
 
-/* EXTRA SLOW PREMIUM CARD REVEAL */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
-.reveal-hidden {
-  opacity: 0;
-  filter: blur(8px);
-
-  transition:
-    opacity 2.5s ease,
-    transform 3s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 2.5s ease;
-
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform, filter;
+:root {
+  --primary: #191A43;
+  --primary-dark: #10112E;
+  --accent: #FFCC18;
+  --background: #F7F6F2;
+  --white: #FFFFFF;
+  --text: #25263D;
+  --muted: #747486;
+  --border: #E5E5EA;
 }
-
-/* ODD CARD - FROM ABOVE */
-
-.room-card:nth-child(odd).reveal-hidden {
-  transform: translateY(-180px);
-}
-
-/* EVEN CARD - FROM BELOW */
-
-.room-card:nth-child(even).reveal-hidden {
-  transform: translateY(180px);
-}
-
-/* FINAL POSITION */
-
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0) !important;
-  filter: blur(0);
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-hidden,
-  .reveal-visible {
-    opacity: 1;
-    transform: none !important;
-    filter: none;
-    transition: none;
-  }
-}
-
-
-/* ================================
-   GLOBAL RESPONSIVE SETTINGS
-================================ */
 
 *,
 *::before,
@@ -59,54 +20,159 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
 }
 
 body {
   margin: 0;
-  width: 100%;
-  overflow-x: hidden;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', serif;
 }
 
 img {
   max-width: 100%;
-  height: auto;
+  display: block;
 }
 
-.container,
-.section-container,
-.header-container {
-  width: min(1180px, calc(100% - 48px));
-  margin-inline: auto;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-/* TABLET */
-@media (max-width: 1024px) {
-  .container,
-  .section-container,
-  .header-container {
-    width: calc(100% - 40px);
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 90px 0;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 28px;
+  background: var(--primary);
+  color: white;
+  border: 2px solid var(--primary);
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  color: var(--primary);
+  border-color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
   }
 }
 
-/* MOBILE */
-@media (max-width: 600px) {
-  .container,
-  .section-container,
-  .header-container {
-    width: calc(100% - 32px);
-  }
 
-  h1 {
-    font-size: clamp(2rem, 9vw, 3rem);
-  }
 
-  h2 {
-    font-size: clamp(1.6rem, 7vw, 2.3rem);
-  }
+/* =====================================
+   PREMIUM SCROLL REVEAL
+===================================== */
 
-  p {
-    font-size: 14px;
-    line-height: 1.7;
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(45px);
+  filter: blur(3px);
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease;
+
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* REVEAL FROM LEFT */
+
+.reveal-left {
+  transform: translateX(-45px);
+}
+
+/* REVEAL FROM RIGHT */
+
+.reveal-right {
+  transform: translateX(45px);
+}
+
+/* REVEAL ZOOM */
+
+.reveal-zoom {
+  transform: scale(0.92);
+}
+
+/* STAGGER CARDS */
+
+.reveal-card {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  
+/* PREMIUM SLOW SCROLL REVEAL */
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(100px);
+  filter: blur(6px);
+
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.3s ease;
+
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+}       
+
+body {
+  padding-top: 92px;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding-top: 78px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-top: 70px;
   }
 }
