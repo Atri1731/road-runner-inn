@@ -759,3 +759,82 @@ app-contact {
     filter: none;
   }
 }
+
+
+/* =====================================
+   HOME HERO - SMOOTH PREMIUM ENTRANCE
+===================================== */
+
+.hero-content {
+  animation: none;
+}
+
+.hero-tag,
+.hero-content h1,
+.hero-content p,
+.hero-buttons .primary-btn,
+.hero-buttons .secondary-btn {
+  opacity: 0;
+  animation: heroSmoothReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-tag {
+  animation-delay: 0.1s;
+}
+
+.hero-content h1 {
+  animation-delay: 0.2s;
+}
+
+.hero-content p {
+  animation-delay: 0.3s;
+}
+
+.hero-buttons .primary-btn {
+  animation-delay: 0.4s;
+}
+
+.hero-buttons .secondary-btn {
+  animation-delay: 0.48s;
+}
+
+.hero-bottom {
+  animation: heroBottomReveal 0.8s ease 0.4s both;
+}
+
+@keyframes heroSmoothReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroBottomReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tag,
+  .hero-content h1,
+  .hero-content p,
+  .hero-buttons .primary-btn,
+  .hero-buttons .secondary-btn,
+  .hero-bottom {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
