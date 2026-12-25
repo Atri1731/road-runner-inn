@@ -1,1 +1,47 @@
-/* You can add global styles to this file, and also import other style files */
+
+/* EXTRA SLOW PREMIUM CARD REVEAL */
+
+.reveal-hidden {
+  opacity: 0;
+  filter: blur(8px);
+
+  transition:
+    opacity 2.5s ease,
+    transform 3s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 2.5s ease;
+
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+/* ODD CARD - FROM ABOVE */
+
+.room-card:nth-child(odd).reveal-hidden {
+  transform: translateY(-180px);
+}
+
+/* EVEN CARD - FROM BELOW */
+
+.room-card:nth-child(even).reveal-hidden {
+  transform: translateY(180px);
+}
+
+/* FINAL POSITION */
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) !important;
+  filter: blur(0);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none !important;
+    filter: none;
+    transition: none;
+  }
+}

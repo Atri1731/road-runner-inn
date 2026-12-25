@@ -1,0 +1,64 @@
+<header class="main-header" [class.scrolled]="scrolled">
+  <div class="header-container">
+
+    <!-- Logo -->
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      <img src="/images/road-runner-logo.svg"
+           alt="Road Runner Inn & Suites">
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+      <a routerLink="/" (click)="closeMenu()">Home</a>
+      <a routerLink="/about" (click)="closeMenu()">About</a>
+      <a routerLink="/rooms" routerLinkActive="active">Rooms & Suites</a>
+      <a routerLink="/amenities" routerLinkActive="active">Amenities</a>
+      <a routerLink="/attractions" routerLinkActive="active">Attractions</a>
+      
+     <a routerLink="/gallery" routerLinkActive="active">Gallery</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    </nav>
+
+    <!-- Booking Button -->
+    <a routerLink="/rooms" class="book-btn">
+      Book Your Stay <span>↗</span>
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button
+      class="menu-toggle"
+      [class.open]="menuOpen"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="mobile-navigation"
+      aria-label="Toggle navigation menu">
+
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav
+    id="mobile-navigation"
+    class="mobile-nav"
+    [class.active]="menuOpen">
+
+    <a routerLink="/" (click)="closeMenu()">Home</a>
+    <a routerLink="/about" (click)="closeMenu()">About</a>
+    <a routerLink="/rooms" (click)="closeMenu()">Rooms & Suites</a>
+    <a routerLink="/amenities" (click)="closeMenu()">Amenities</a>
+   <a routerLink="/attractions" (click)="closeMenu()">Attractions</a>
+    <a routerLink="/gallery" (click)="closeMenu()">Gallery</a>
+    <a routerLink="/contact" (click)="closeMenu()">Contact</a>
+
+    <a routerLink="/rooms"
+       class="mobile-book"
+       (click)="closeMenu()">
+      Book Your Stay ↗
+    </a>
+
+  </nav>
+</header>

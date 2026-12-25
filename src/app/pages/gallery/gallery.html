@@ -1,0 +1,154 @@
+
+<main class="gallery-page">
+
+  <!-- HERO -->
+  <section class="gallery-hero">
+    <div class="gallery-hero-overlay"></div>
+
+    <div class="gallery-hero-content">
+      <span class="eyebrow">A CLOSER LOOK AT YOUR STAY</span>
+
+      <h1>Our <em>Gallery</em></h1>
+
+      <p>
+        Explore the rooms, welcoming spaces and outdoor surroundings
+        that make every stay at Road Runner Inn special.
+      </p>
+
+<button
+  type="button"
+  class="hero-button"
+  (click)="scrollToGallery()">
+  EXPLORE OUR PHOTOS <span>↓</span>
+</button>
+    </div>
+
+    <div class="gallery-hero-bottom">
+      <span>ROAD RUNNER INN & SUITES</span>
+      <span>FORT DAVIS, TEXAS</span>
+    </div>
+  </section>
+
+
+  <!-- INTRO -->
+  <section class="gallery-intro"  appReveal>
+    <span class="section-tag">MOMENTS & MEMORIES</span>
+
+    <h2>Take a Look <em>Around</em></h2>
+
+    <p>
+      From relaxing guest rooms to our outdoor RV spaces,
+      discover the comfort and simplicity of staying with us.
+    </p>
+
+    <div class="gold-line"></div>
+  </section>
+
+
+  <!-- GALLERY -->
+  <section class="gallery-collection" id="gallery-collection">
+
+    <div class="gallery-heading"  appReveal>
+      <div>
+        <span class="section-tag">THE PROPERTY IN PICTURES</span>
+        <h2>Explore Our <em>Spaces</em></h2>
+      </div>
+
+      <span class="photo-count">
+        {{ filteredPhotos.length }} PHOTOS
+      </span>
+    </div>
+
+
+    <!-- FILTERS -->
+    <div class="gallery-filters" appReveal>
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          [class.active]="selectedCategory === category"
+          (click)="filterPhotos(category)">
+          {{ category }}
+        </button>
+      }
+    </div>
+
+
+    <!-- PHOTO GRID -->
+    <div class="gallery-grid">
+      @for (photo of filteredPhotos; track photo.image) {
+<button
+  type="button"
+  class="gallery-item"
+  appReveal
+  [appRevealDelay]="100"
+  (click)="openPhoto(photo)"
+  [attr.aria-label]="'View ' + photo.title">
+
+          <img
+            [src]="photo.image"
+            [alt]="photo.title"
+            loading="lazy">
+
+          <span class="photo-overlay">
+            <span class="photo-info">
+              <small>{{ photo.category }}</small>
+              <strong>{{ photo.title }}</strong>
+            </span>
+
+            <span class="zoom-icon">↗</span>
+          </span>
+        </button>
+      }
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+  <section class="gallery-cta" appReveal>
+    <div class="cta-content">
+      <span class="section-tag">YOUR NEXT STAY STARTS HERE</span>
+
+      <h2>See Yourself <em>Here?</em></h2>
+
+      <p>
+        Make your visit to Fort Davis comfortable and memorable.
+        We look forward to welcoming you.
+      </p>
+
+      <a
+        href="https://booking.hotelkeyapp.com/?#/booking/select-rooms?pc=0222&property_id=1267f346-d09e-41d5-8652-9206925123fb&url=https%3A%2F%2Fftdavisinn.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-button">
+        BOOK YOUR STAY <span>↗</span>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- LIGHTBOX -->
+  @if (selectedPhoto) {
+    <div class="lightbox" (click)="closePhoto()">
+
+      <button
+        type="button"
+        class="lightbox-close"
+        aria-label="Close image"
+        (click)="closePhoto()">
+        ×
+      </button>
+
+      <div class="lightbox-content" (click)="$event.stopPropagation()">
+        <img [src]="selectedPhoto.image" [alt]="selectedPhoto.title">
+
+        <div class="lightbox-caption">
+          <span>{{ selectedPhoto.category }}</span>
+          <strong>{{ selectedPhoto.title }}</strong>
+        </div>
+      </div>
+
+    </div>
+  }
+
+</main>

@@ -1,0 +1,197 @@
+<!-- ROOM DETAILS PAGE -->
+<section class="room-details-page">
+
+  <!-- HERO SECTION -->
+  <section class="room-hero"
+    [style.background-image]="'url(' + room.images[0] + ')'">
+
+    <div class="room-hero-overlay"></div>
+
+    <div class="room-hero-content">
+
+      <div class="room-breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <a routerLink="/rooms">Rooms</a>
+        <span>/</span>
+        <span>{{ room.name }}</span>
+      </div>
+
+      <span class="hero-tag">ROAD RUNNER INN & SUITES</span>
+
+      <h1>{{ room.name }}</h1>
+
+      <p>{{ room.subtitle }}</p>
+
+      <a href="#room-gallery" class="hero-button">
+        Explore Room <span>↓</span>
+      </a>
+
+    </div>
+
+    <div class="hero-bottom-label">
+      <span>COMFORT</span>
+      <span>·</span>
+      <span>RELAXATION</span>
+      <span>·</span>
+      <span>HOSPITALITY</span>
+    </div>
+
+  </section>
+
+
+  <!-- ROOM GALLERY -->
+  <section class="room-gallery-section" id="room-gallery">
+
+    <div class="room-container">
+
+      <div class="section-heading">
+        <span class="section-tag">A CLOSER LOOK</span>
+        <h2>Discover Your <span>Space</span></h2>
+        <p>Take a look at the comfortable spaces waiting for you.</p>
+      </div>
+
+      <div class="room-gallery">
+
+        <div class="gallery-main">
+          <img [src]="selectedImage" [alt]="room.name">
+        </div>
+
+        <div class="gallery-thumbnails">
+
+          @for (image of room.images; track image) {
+            <button
+              class="thumbnail"
+              [class.active]="selectedImage === image"
+              (click)="changeImage(image)">
+
+              <img [src]="image" [alt]="room.name + ' view'">
+
+            </button>
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ROOM DESCRIPTION -->
+  <section class="room-description-section">
+
+    <div class="room-container description-grid">
+
+      <div class="description-content">
+
+        <span class="section-tag">YOUR HOME AWAY FROM HOME</span>
+
+        <h2>Relax, Refresh & <span>Recharge</span></h2>
+
+        <p>{{ room.description }}</p>
+
+        <div class="room-highlights">
+
+          @for (highlight of room.highlights; track highlight) {
+            <div class="highlight-item">
+              <span class="highlight-icon">✦</span>
+              {{ highlight }}
+            </div>
+          }
+
+        </div>
+
+      </div>
+
+      <div class="room-info-card">
+
+        <span class="section-tag">ROOM INFORMATION</span>
+
+        <h3>Room Details</h3>
+
+        <div class="info-row">
+          <span>Bed Type</span>
+          <strong>{{ room.bed }}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Bathroom</span>
+          <strong>{{ room.bathroom }}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Occupancy</span>
+          <strong>{{ room.occupancy }}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Air Conditioning</span>
+          <strong>Available as listed</strong>
+        </div>
+
+        <a routerLink="/contact" class="contact-button">
+          Enquire About This Room <span>↗</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BATHROOM SECTION -->
+  <section class="bathroom-section">
+
+    <div class="room-container bathroom-content">
+
+      <div class="bathroom-text">
+        <span class="section-tag">PERSONAL COMFORT</span>
+
+        <h2>Your Own Space to <span>Refresh</span></h2>
+
+        <p>
+          Enjoy the convenience of a private bathroom
+          during your stay. A comfortable space to freshen
+          up and get ready for another day of exploring.
+        </p>
+
+        <div class="bathroom-feature">
+          <span>✦</span>
+          Private Bathroom
+        </div>
+      </div>
+
+      <div class="bathroom-image">
+        <img
+          src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/116079028.jpg?k=8bb529622a835bcc9a0f49d0baa4ee41bc2c07e951a25fbdae308b17241aaafd&o="
+          alt="Bathroom at the property">
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FINAL BOOKING SECTION -->
+  <section class="room-booking-section">
+
+    <div class="room-container booking-content">
+
+      <span class="section-tag">YOUR FORT DAVIS STAY</span>
+
+      <h2>Make Room for <span>Relaxation</span></h2>
+
+      <p>Get in touch with us to enquire about your stay.</p>
+
+      <a routerLink="/contact" class="booking-button">
+        Contact Us <span>↗</span>
+      </a>
+
+    </div>
+
+  </section>
+
+</section>

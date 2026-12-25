@@ -1,0 +1,144 @@
+
+<!-- ROOMS HERO -->
+<section class="rooms-hero">
+  <div class="rooms-hero-overlay"></div>
+
+  <div class="rooms-hero-content" appReveal>
+
+    <span class="rooms-hero-eyebrow">ROAD RUNNER INN & SUITES</span>
+
+    <h1>
+      Your Comfort.<br />
+      <em>Your Perfect Stay.</em>
+    </h1>
+
+    <p>
+      Discover inviting rooms designed to help you relax,
+      recharge and feel at home during your stay.
+    </p>
+
+    <a href="#room-list" class="rooms-hero-btn">
+      EXPLORE OUR ROOMS <span>↓</span>
+    </a>
+  </div>
+
+  <div class="rooms-hero-bottom">
+    <span>RELAX</span>
+    <span>·</span>
+    <span>UNWIND</span>
+    <span>·</span>
+    <span>FEEL AT HOME</span>
+  </div>
+</section>
+
+<section class="rooms-section" id="rooms-list">
+
+  <div class="rooms-container">
+
+    <div class="rooms-heading" appReveal>
+      <span class="section-tag">YOUR STAY, YOUR COMFORT</span>
+
+      <h2>Rooms & <span>Suites</span></h2>
+
+      <p>
+        Find your perfect space to relax and recharge.
+        Enjoy a comfortable stay while exploring Fort Davis, Texas.
+      </p>
+    </div>
+
+    <div class="rooms-grid">
+
+      <!-- Standard Room -->
+      <article class="room-card" appReveal  [appRevealDelay]="150">
+        <div class="room-image">
+          <img src="/images/room-1.webp" alt="Comfortable hotel room">
+          <span class="room-label">COMFORT</span>
+        </div>
+
+        <div class="room-info">
+          <span class="room-category">ROAD RUNNER INN & SUITES</span>
+          <h3>Standard Room</h3>
+
+          <p>
+            A welcoming space designed for a relaxing
+            and comfortable hotel experience.
+          </p>
+
+          <div class="room-features">
+            <span>✦ Comfortable Bedding</span>
+            <span>✦ Private Bathroom</span>
+            <span>✦ Air Conditioning</span>
+          </div>
+
+<a routerLink="/rooms/standard" class="room-btn">
+  View Details <span>↗</span>
+</a>
+        </div>
+      </article>
+
+      <!-- Double Queen Room -->
+  <article class="room-card" appReveal [appRevealDelay]="500">
+        <div class="room-image">
+          <img src="/images/room-2.webp" alt="Spacious hotel room">
+          <span class="room-label">SPACIOUS</span>
+        </div>
+
+        <div class="room-info">
+          <span class="room-category">ROAD RUNNER INN & SUITES</span>
+          <h3>Double Queen Room</h3>
+
+          <p>
+            A spacious option for families and friends
+            looking for a comfortable stay.
+          </p>
+
+          <div class="room-features">
+            <span>✦ Two Queen Beds</span>
+            <span>✦ Private Bathroom</span>
+            <span>✦ Air Conditioning</span>
+          </div>
+
+        <a routerLink="/rooms/double-queen" class="room-btn">
+  View Details <span>↗</span>
+</a>
+        </div>
+      </article>
+
+      <!-- King Room -->
+<article class="room-card" appReveal [appRevealDelay]="850">
+        <div class="room-image">
+          <img src="/images/room-3.webp" alt="Hotel king room">
+          <span class="room-label">RELAX</span>
+        </div>
+
+        <div class="room-info">
+          <span class="room-category">ROAD RUNNER INN & SUITES</span>
+          <h3>King Room</h3>
+
+          <p>
+            Unwind in a relaxing room with comfortable
+            space for your stay.
+          </p>
+
+          <div class="room-features">
+            <span>✦ King Size Bed</span>
+            <span>✦ Private Bathroom</span>
+            <span>✦ Air Conditioning</span>
+          </div>
+<a routerLink="/rooms/king" class="room-btn">
+  View Details <span>↗</span>
+</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="rooms-bottom" appReveal>
+      <span></span>
+      <p>COMFORT · CONVENIENCE · HOSPITALITY</p>
+      <span></span>
+    </div>
+
+  </div>
+
+</section>
