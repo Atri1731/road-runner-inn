@@ -834,3 +834,32 @@ app-contact {
     transform: none;
   }
 }
+
+
+
+/* =====================================
+   MOBILE HERO - FAST ANIMATION
+===================================== */
+
+@media (max-width: 700px) {
+
+  .hero::before {
+    animation: none;
+    transform: scale(1.025);
+    opacity: 1;
+  }
+
+  .hero-tag,
+  .hero-content h1,
+  .hero-content p,
+  .hero-buttons .primary-btn,
+  .hero-buttons .secondary-btn {
+    animation-duration: 0.4s;
+    animation-delay: 0s;
+  }
+
+  .hero-bottom {
+    animation-duration: 0.4s;
+    animation-delay: 0s;
+  }
+}
