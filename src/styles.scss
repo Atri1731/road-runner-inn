@@ -45,3 +45,68 @@
     transition: none;
   }
 }
+
+
+/* ================================
+   GLOBAL RESPONSIVE SETTINGS
+================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container,
+.section-container,
+.header-container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .container,
+  .section-container,
+  .header-container {
+    width: calc(100% - 40px);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .container,
+  .section-container,
+  .header-container {
+    width: calc(100% - 32px);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 7vw, 2.3rem);
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
