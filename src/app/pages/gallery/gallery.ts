@@ -44,11 +44,7 @@ export class Gallery {
       title: 'Start Your Day with Breakfast',
       category: 'Breakfast'
     },
-    {
-      image: '/images/amenities-pool.webp',
-      title: 'Outdoor Swimming Pool',
-      category: 'Hotel'
-    },
+ 
     {
       image: '/images/amenities-services.webp',
       title: 'Guest Services',
@@ -106,12 +102,14 @@ export class Gallery {
 },
 
 {
-  image: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/533541494.jpg?k=3ed281691b5cb0d2089144d150798208dabcbe66d6ad0b327ed479e880e62d34&o=',
+  image: 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4e1Vc4-nyMO5jF0jSVi5x96hrhv1TY4o39sRrGy5myJWeTDcyoxCsSCxFX3K-Nyh0ypMoJ7tMJIgDapqpnDcBg79NQiWi2DrvkLzTeCNjrUeCvTCPKCdvw_YcIqlhlB6iAEo0=w253-h168-k-no',
   title: 'Hotel Interior',
   category: 'Rooms'
 },
+
+
 {
-  image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzhsaa3o7lrqAqvpAxP59oHU6pW5geNo0Md8Eny00UlQ&s',
+  image: 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6pVQvmKDc3zSVAybY99TK7HHxgxbSyacrZTSX1E4A6_HLKjAb844wsm3XMKQ7MlzgJmP6qhboK7ITXPhjNy1rbjmUtD9DcfMmMabQSYV8gT45WPj4u2Q2QvkfzIndhqWEKErI=w253-h168-k-no',
   title: 'Hotel Photo',
   category: 'Hotel'
 },

@@ -1,4 +1,3 @@
-
 import { Component } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RevealDirective } from '../../shared/reveal.directive';
@@ -6,6 +5,7 @@ import { RevealDirective } from '../../shared/reveal.directive';
 interface Room {
   name: string;
   subtitle: string;
+  price: number;
   description: string;
   images: string[];
   bed: string;
@@ -17,7 +17,7 @@ interface Room {
 @Component({
   selector: 'app-room-details',
   standalone: true,
-imports: [RouterLink, RevealDirective],
+  imports: [RouterLink, RevealDirective],
   templateUrl: './room-details.html',
   styleUrl: './room-details.scss',
 })
@@ -27,10 +27,11 @@ export class RoomDetails {
 
   private rooms: Record<string, Room> = {
     standard: {
-      name: 'Standard Room',
+      name: 'Queen Room',
+      price: 82,
       subtitle: 'A comfortable space to relax and recharge.',
       description:
-        'Enjoy a welcoming and relaxing stay in our Standard Room. Designed for comfort and convenience, it offers a peaceful place to unwind after exploring Fort Davis.',
+        'Enjoy a welcoming and relaxing stay in our Queen Room. Designed for comfort and convenience, it offers a peaceful place to unwind after exploring Fort Davis.',
 images: [
   'https://cf.bstatic.com/xdata/images/hotel/max1024x768/883494322.jpg?k=a028d627c5017939f7258688c6194277aa7dc3484a9a97fbfb6875ceacc30b22&o=',
  
@@ -40,21 +41,24 @@ images: [
   
   // 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/406248348.jpg?k=c52b4936cc5761d0ca6c07d035bef6f6075ea238b53ec91ba320fb380b5acae9&o='
 ],
-      bed: 'Standard bed configuration',
+      bed: 'One queen bed',
       bathroom: 'Private bathroom',
-      occupancy: 'Confirm with hotel',
+      occupancy: 'Contact the hotel',
       highlights: [
-        'Comfortable bedding',
+        'One queen bed',
         'Private bathroom',
-        'Air conditioning'
+        'Air conditioning and heating',
+        'Refrigerator',
+        'Flat-screen cable TV'
       ]
     },
 
     'double-queen': {
-      name: 'Double Queen Room',
+      name: 'Queen Room with Two Queen Beds',
+      price: 94,
       subtitle: 'Extra space for family and friends.',
       description:
-        'Make yourself at home in our Double Queen Room. With two queen beds and a spacious layout, it is a welcoming choice for families and friends travelling together.',
+        'Make yourself at home in our Queen Room with Two Queen Beds. With two queen beds it is a welcoming choice for families and friends travelling together.',
   images: [
   'https://cf.bstatic.com/xdata/images/hotel/max1024x768/116079035.jpg?k=ec2b3e39e46264008f90062859995064117ce00772416e5577a1ca3c772206d5&o=',
  
@@ -65,16 +69,19 @@ images: [
 ],
       bed: 'Two queen beds',
       bathroom: 'Private bathroom',
-      occupancy: 'Confirm with hotel',
+      occupancy: 'Contact the hotel',
       highlights: [
         'Two queen beds',
         'Private bathroom',
-        'Air conditioning'
+        'Air conditioning and heating',
+        'Refrigerator',
+        'Flat-screen cable TV'
       ]
     },
 
     king: {
       name: 'King Room',
+      price: 94,
       subtitle: 'Relax in your own comfortable space.',
       description:
         'Enjoy a relaxing stay in our King Room. Its comfortable sleeping arrangement and welcoming atmosphere make it a great place to rest during your Fort Davis visit.',
@@ -85,11 +92,13 @@ images: [
 ],
       bed: 'King size bed',
       bathroom: 'Private bathroom',
-      occupancy: 'Confirm with hotel',
+      occupancy: 'Contact the hotel',
       highlights: [
         'King size bed',
         'Private bathroom',
-        'Air conditioning'
+        'Air conditioning and heating',
+        'Refrigerator',
+        'Flat-screen cable TV'
       ]
     }
   };

@@ -115,6 +115,11 @@
         <h3>Room Details</h3>
 
         <div class="info-row">
+          <span>Nightly Rate</span>
+          <strong>${{ room.price }}</strong>
+        </div>
+
+        <div class="info-row">
           <span>Bed Type</span>
           <strong>{{ room.bed }}</strong>
         </div>
@@ -131,7 +136,7 @@
 
         <div class="info-row">
           <span>Air Conditioning</span>
-          <strong>Available as listed</strong>
+          <strong>Included</strong>
         </div>
 
         <a routerLink="/contact" class="contact-button">

@@ -1,136 +1,214 @@
 <main class="home-page">
 
-  <section class="hero" id="home">
-    <div class="hero-overlay"></div>
+  <!-- 1. HERO SLIDER -->
+  <section class="slider" aria-roledescription="carousel" aria-label="Highlights"
+    [class.paused]="paused()" [style.--duration.ms]="slideDuration"
+    
+    (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
+    @for (slide of slides; track slide.image; let i = $index) {
+      <div class="slide" [class.active]="current() === i" [attr.inert]="current() === i ? null : ''">
+        <img [src]="slide.image" alt="">
+        <div class="slide-content">
+          <span class="tag">{{ slide.tag }}</span>
+          @if (i === 0) {
+            <h1>{{ slide.title }} <em>{{ slide.accent }}</em></h1>
+          } @else {
+            <h2>{{ slide.title }} <em>{{ slide.accent }}</em></h2>
+          }
+          <p>{{ slide.text }}</p>
+          <div class="actions">
+            <a class="btn" [href]="bookingUrl" target="_blank" rel="noopener noreferrer">Book Your Room ↗</a>
+            <a class="btn btn-outline" routerLink="/contact">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    }
+    <button type="button" class="arrow prev" aria-label="Previous slide" (click)="go(current() - 1)">‹</button>
+    <button type="button" class="arrow next" aria-label="Next slide" (click)="go(current() + 1)">›</button>
+    <div class="dots">
+      @for (slide of slides; track slide.image; let i = $index) {
+        <button type="button" [class.active]="current() === i"
+          [attr.aria-label]="'Show slide ' + (i + 1)" (click)="go(i)"></button>
+      }
+    </div>
+  </section>
 
-    <div class="hero-content">
-      <span class="hero-tag">
-        <span class="tag-line"></span>
-        WELCOME TO ROAD RUNNER INN & SUITES
-      </span>
+  <!-- 2. HIGHLIGHT BAR -->
+  <ul class="strip">
+    @for (item of highlights; track item.label; let i = $index) {
+      <li [style.--i]="i">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="item.icon" /></svg></span>
+        {{ item.label }}
+      </li>
+    }
+  </ul>
 
-      <h1>
-        Your Comfortable Stay
-        <span>Begins Here.</span>
-      </h1>
+  <!-- 3. WHY CHOOSE US -->
+  <section class="section">
+    <div class="wrap" appReveal>
+      <header class="heading">
+        <span class="tag">WHY CHOOSE ROAD RUNNER INN & SUITES</span>
+        <h2>More Than Just a <em>Place to Stay</em></h2>
+        <p>A family-driven hotel on Highway 17 North, near the Davis Mountains and Fort Davis National Historic Site.</p>
+      </header>
+      <div class="grid four">
+        @for (reason of reasons; track reason.title) {
+          <article class="feature">
+            <span aria-hidden="true">✦</span>
+            <h3>{{ reason.title }}</h3>
+            <p>{{ reason.text }}</p>
+          </article>
+        }
+      </div>
+      <div class="center"><a class="btn btn-dark" routerLink="/amenities">Explore Amenities</a></div>
+    </div>
+  </section>
 
-      <p>
-        Experience comfort, convenience and warm hospitality
-        at Road Runner Inn & Suites.
-      </p>
+  <!-- 4. ROOMS -->
+  <section class="section white">
+    <div class="wrap" appReveal>
+      <header class="heading">
+        <span class="tag">STAY WITH US</span>
+        <h2>Our <em>Rooms</em></h2>
+        <p>Every room has air conditioning, heating, a private bathroom, refrigerator and flat-screen cable TV.</p>
+      </header>
+      <div class="grid three">
+        @for (room of rooms; track room.path) {
+          <article class="card">
+            <div class="photo"><img [src]="room.image" [alt]="room.name" loading="lazy"></div>
+            <div class="body">
+              <h3>{{ room.name }}</h3>
+              <strong class="price"><span>From</span> ${{ room.price }} <span>/ night</span></strong>
+              <p>{{ room.text }}</p>
+              <ul class="chips">
+                @for (feature of room.features; track feature) { <li>{{ feature }}</li> }
+              </ul>
+              <div class="actions">
+                <a class="btn btn-dark" [href]="bookingUrl" target="_blank" rel="noopener noreferrer">Book Now</a>
+                <a class="link" [routerLink]="room.path">View details →</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="center"><a class="link" routerLink="/rooms">View all rooms →</a></div>
+    </div>
+  </section>
 
-      <div class="hero-buttons">
-        <a
-         href="https://www.booking.com/hotel/us/fort-davis-inn-amp-rv-park.en-gb.html"
-          rel="noopener noreferrer"
-          class="primary-btn">
-          BOOK YOUR STAY <span aria-hidden="true">↗</span>
-        </a>
+  <!-- 5. HOTEL EXTRAS -->
+  <section class="section">
+    <div class="wrap" appReveal>
+      <header class="heading">
+        <span class="tag">HOTEL EXTRAS</span>
+        <h2>Everything for an <em>Easy Stay</em></h2>
+      </header>
+      <ul class="grid three extras">
+        @for (extra of extras; track extra) { <li>{{ extra }}</li> }
+      </ul>
+    </div>
+  </section>
 
-        <a routerLink="/about" class="secondary-btn">
-          DISCOVER OUR HOTEL <span aria-hidden="true">→</span>
-        </a>
+  <!-- 6. GALLERY PREVIEW -->
+  <section class="section white">
+    <div class="wrap" appReveal>
+      <div class="mosaic">
+        @for (image of gallery; track image) {
+          <img [src]="image" alt="Road Runner Inn & Suites" loading="lazy">
+        }
+      </div>
+      <div class="center"><a class="btn btn-dark" routerLink="/gallery">View All Photos</a></div>
+    </div>
+  </section>
+
+  <!-- 7. ACCESSIBILITY -->
+  <section class="section">
+    <div class="wrap split" appReveal>
+      <div>
+        <span class="tag">ACCESSIBLE STAYS</span>
+        <h2>Comfort for <em>Every Guest</em></h2>
+        <p>We are committed to making our hotel accessible to all guests. Let us know what you need before you arrive.</p>
+        <ul class="chips">
+          @for (item of access; track item) { <li>{{ item }}</li> }
+        </ul>
+        <a class="btn btn-dark" routerLink="/contact">Contact Us</a>
+      </div>
+      <img class="split-image" src="/images/amenities-accessibility.webp" alt="Accessible hotel facilities" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 8. RV PARK -->
+  <!-- <section class="section white">
+    <div class="wrap split" appReveal>
+      <div>
+        <span class="tag">RV PARK</span>
+        <h2>Bring Your <em>RV</em></h2>
+        <p>Spacious sites about a mile from downtown Fort Davis.</p>
+        <ul class="chips">
+          @for (item of rvFeatures; track item) { <li>{{ item }}</li> }
+        </ul>
+        <a class="btn btn-dark" routerLink="/contact">Ask About RV Sites</a>
+      </div>
+      <img class="split-image" src="https://ftdavisinn.com/wp-content/uploads/2025/08/RV-Park-4-1.webp" alt="RV park with mountain views" loading="lazy">
+    </div>
+  </section> -->
+
+  <!-- 9. GROUPS -->
+  <section class="banner">
+    <div class="wrap banner-row" appReveal>
+      <div>
+        <span class="tag">GROUPS & LONGER STAYS</span>
+        <h2>Travelling with a group or staying longer?</h2>
+      </div>
+      <a class="btn" routerLink="/contact">Ask Us</a>
+    </div>
+  </section>
+
+  <!-- 10. THINGS TO DO -->
+  <section class="section white">
+    <div class="wrap" appReveal>
+      <header class="heading">
+        <span class="tag">THINGS TO DO</span>
+        <h2>Explore Fort Davis <em>& Beyond</em></h2>
+      </header>
+      <div class="grid four">
+        @for (place of places; track place.name) {
+          <article class="card">
+            <div class="photo"><img [src]="place.image" [alt]="place.name" loading="lazy"></div>
+            <div class="body">
+              <small>{{ place.type }}</small>
+              <h3>{{ place.name }}</h3>
+              <a class="link" [href]="directions(place.name)" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+            </div>
+          </article>
+        }
+      </div>
+  
+
+      <div class="center"><a class="btn btn-dark" routerLink="/attractions">View All Attractions</a></div>
+    </div>
+  </section>
+
+  <!-- 11. PLAN YOUR STAY (only once) -->
+  <section class="banner">
+    <div class="wrap" appReveal>
+      <header class="info-head">
+        <span class="tag">GOOD TO KNOW</span>
+        <h2>Plan Your Stay</h2>
+      </header>
+      <dl class="info">
+        @for (item of stayInfo; track item.label) {
+          <div><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+        }
+      </dl>
+      <p class="mail">Please bring a photo ID and credit card. Email <a [href]="'mailto:' + email">{{ email }}</a></p>
+      <div class="actions info-actions">
+        <a class="btn" href="tel:+14324262112">Call {{ phone }}</a>
+        <a class="btn btn-outline" [href]="directions('2201 TX-17')" target="_blank" rel="noopener noreferrer">{{ address }} ↗</a>
       </div>
     </div>
-
-    <div class="hero-bottom">
-      <span>COMFORT · CONVENIENCE · HOSPITALITY</span>
-      <span>FORT DAVIS, TEXAS</span>
-    </div>
   </section>
 
-  <section class="about">
-    <!-- <img src="/images/hotel-about.webp" alt="Road Runner Inn and Suites">
-      -->
-<figure class="about-photo" appReveal>
-  <img src="/images/hotel-about.webp" alt="Road Runner Inn and Suites">
-  <figcaption>FORT DAVIS, TEXAS</figcaption>
-</figure>
+  <!-- 12. CONTACT -->
+  <app-contact></app-contact>
 
-    <div class="about-text" appReveal>
-      <span class="eyebrow">A PLACE TO FEEL AT HOME</span>
-      <h2>Comfort Meets <em>West Texas Charm.</em></h2>
-      <p>Relax in Fort Davis and explore the beauty of the Davis Mountains from a welcoming base.</p>
-      <ul>
-        <li><strong>Free Hot Breakfast</strong>Start your morning well</li>
-        <li><strong>Free Wi-Fi</strong>Stay connected</li>
-        <li><strong>Seasonal Pool</strong>Cool off outdoors</li>
-        <li><strong>Fitness Center</strong>Keep your routine</li>
-      </ul>
-      <a class="btn navy" routerLink="/about">OUR STORY</a>
-    </div>
-  </section>
-
-  <section class="section white">
-    <div class="heading" appReveal>
-      <span class="eyebrow">STAY YOUR WAY</span>
-      <h2>Rest and <em>Recharge</em></h2>
-    </div>
-    <div class="cards">
-      <a class="card" routerLink="/rooms" appReveal>
-        <img src="/images/room-2.webp" alt="Comfortable guest room" loading="lazy">
-        <h3>Our Rooms</h3><span>VIEW ROOMS →</span>
-      </a>
-      <a class="card" routerLink="/amenities" appReveal [appRevealDelay]="120">
-        <img src="/images/amenities-breakfast.webp" alt="Breakfast area" loading="lazy">
-        <h3>Amenities</h3><span>SEE ALL →</span>
-      </a>
-      <a class="card" routerLink="/gallery" appReveal [appRevealDelay]="240">
-        <img src="/images/gallery-hero.webp" alt="Outdoor swimming pool" loading="lazy">
-        <h3>Photo Gallery</h3><span>TAKE A LOOK →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="rv">
-    <div class="rv-photos">
-      <img src="https://ftdavisinn.com/wp-content/uploads/2025/08/RV-Park-3-1.webp" alt="Fort Davis RV Park" loading="lazy">
-      <img src="https://ftdavisinn.com/wp-content/uploads/2025/08/RV-Park-4-1.webp" alt="RV park mountain views" loading="lazy">
-      <img src="https://ftdavisinn.com/wp-content/uploads/2025/08/RV-Park-5.webp" alt="RV park sites" loading="lazy">
-    </div>
-    <div class="rv-text" appReveal>
-      <span class="eyebrow">FORT DAVIS RV PARK</span>
-      <h2>Bring Your <em>Home on Wheels.</em></h2>
-      <p>Your basecamp for exploring the Davis Mountains.</p>
-      <ul>
-        <li><strong>Easy Parking</strong>Pull-through and back-in sites</li>
-        <li><strong>Full Hookups</strong>Water, sewer and electric</li>
-        <li><strong>Comforts</strong>Restrooms, hot showers, laundry</li>
-        <li><strong>Pet Friendly</strong>Bring your companions</li>
-      </ul>
-      <a class="btn gold" target="_blank" rel="noopener noreferrer"
-         href="https://booking.hotelkeyapp.com/?#/booking/search?pc=0222&property_id=1267f346-d09e-41d5-8652-9206925123fb&url=https%3A%2F%2Fftdavisinn.com">RESERVE AN RV SITE ↗</a>
-    </div>
-  </section>
-
-  <section class="section white">
-    <div class="heading" appReveal>
-      <span class="eyebrow">EXPLORE THE AREA</span>
-      <h2>Nearby <em>Attractions</em></h2>
-    </div>
-    <div class="cards">
-      <a class="card" routerLink="/attractions" appReveal>
-        <img src="/images/attraction-observatory.webp" alt="McDonald Observatory" loading="lazy">
-        <h3>McDonald Observatory</h3><span>EXPLORE →</span>
-      </a>
-      <a class="card" routerLink="/attractions" appReveal [appRevealDelay]="120">
-        <img src="/images/attraction-davis-mountains.webp" alt="Davis Mountains State Park" loading="lazy">
-        <h3>Davis Mountains State Park</h3><span>EXPLORE →</span>
-      </a>
-      <a class="card" routerLink="/attractions" appReveal [appRevealDelay]="240">
-        <img src="/images/attraction-fort-davis.webp" alt="Fort Davis National Historic Site" loading="lazy">
-        <h3>Historic Fort Davis</h3><span>EXPLORE →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="cta" appReveal>
-    <span class="eyebrow">PLAN YOUR VISIT</span>
-    <h2>We’re Ready to <em>Welcome You.</em></h2>
-    <p>2201 TX-17, Fort Davis, TX 79734</p>
-    <div class="actions">
-      <a class="btn gold" href="tel:+14324262112">CALL +1 (432) 426-2112</a>
-      <a class="btn outline" routerLink="/contact">CONTACT US</a>
-    </div>
-  </section>
 </main>
