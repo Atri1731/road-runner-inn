@@ -113,22 +113,6 @@ app-contact ::ng-deep .contact-cta { display: none; }
   .split-image { height: 260px; }
 }
 
-/* SCROLL REVEAL (these classes come from appReveal) */
-.reveal-hidden { opacity: 0; transform: translateY(32px); }
-.reveal-visible { opacity: 1; transform: none; }
-.reveal-hidden, .reveal-visible { transition: opacity 0.8s ease, transform 0.8s var(--ease); }
-
-/* items appear one after another */
-.reveal-visible :is(.feature, .card, .extras li, .info > div, .mosaic img, .chips li) {
-  animation: rise 0.7s var(--ease) backwards;
-}
-@for $i from 2 through 7 {
-  .reveal-visible :is(.feature, .card, .extras li, .info > div, .mosaic img, .chips li):nth-child(#{$i}) {
-    animation-delay: #{($i - 1) * 90}ms;
-  }
-}
-.mosaic img, .split-image { transition: filter 0.3s, scale 0.5s var(--ease); }
-.mosaic img:hover, .split-image:hover { scale: 1.02; filter: brightness(1.08); }
 
 /* slides 2 and 3 use h2, styled like the first heading */
 .slide-content h2 {
@@ -157,7 +141,6 @@ app-contact ::ng-deep .contact-main { padding-top: 56px; }
   .info { grid-template-columns: minmax(0, 1fr); }
 }
 
-@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 
 /* SLIDER PROGRESS BAR: fills over one slide's time */
 .slider { touch-action: pan-y; }
@@ -172,27 +155,10 @@ app-contact ::ng-deep .contact-main { padding-top: 56px; }
 }
 .slider.paused .dots button.active::after { animation: none; }
 
-/* BUTTON SHINE */
-.btn { position: relative; overflow: hidden; }
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
-  transform: translateX(-110%);
-  transition: transform 0.6s ease;
-}
+
 .btn:hover::after { transform: translateX(110%); }
 
-/* HEADINGS: gold line draws in */
-.heading::after {
-  content: '';
-  display: block;
-  width: 64px;
-  height: 2px;
-  margin: 18px auto 0;
-  background: var(--gold);
-}
+
 .reveal-visible .heading::after { animation: line 0.9s 0.3s var(--ease) backwards; }
 .reveal-visible .heading > * { animation: rise 0.7s var(--ease) backwards; }
 .reveal-visible .heading > h2 { animation-delay: 0.1s; }
@@ -203,10 +169,7 @@ app-contact ::ng-deep .contact-main { padding-top: 56px; }
 @keyframes fill { from { transform: scaleX(0); } }
 @keyframes line { from { width: 0; } }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal-hidden { opacity: 1; transform: none; }
-}
+
 
 .toggle {
   position: absolute;
@@ -219,4 +182,462 @@ app-contact ::ng-deep .contact-main { padding-top: 56px; }
   background: rgba(7, 13, 39, 0.5);
   color: #fff;
   cursor: pointer;
+}
+
+
+/* =====================================================
+   ROAD RUNNER INN & SUITES
+   PREMIUM HOTEL ANIMATION SYSTEM
+===================================================== */
+/* =====================================================
+   ROAD RUNNER INN & SUITES
+   PREMIUM HOTEL ANIMATION SYSTEM
+===================================================== */
+
+:host {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* HERO SLIDER */
+
+.slider {
+  isolation: isolate;
+}
+
+.slide {
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.slide > img {
+  transform: scale(1.08);
+  transition: transform 9s var(--motion-ease);
+}
+
+.slide.active > img {
+  transform: scale(1);
+}
+
+.slide-content > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.slide.active .slide-content > * {
+  animation: heroReveal 1s var(--motion-ease) forwards;
+}
+
+.slide.active .slide-content > .tag {
+  animation-delay: 0.15s;
+}
+
+.slide.active .slide-content h1,
+.slide.active .slide-content h2 {
+  animation-delay: 0.3s;
+}
+
+.slide.active .slide-content p {
+  animation-delay: 0.45s;
+}
+
+.slide.active .slide-content .actions {
+  animation-delay: 0.6s;
+}
+
+.slide:not(.active) .slide-content > * {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: none !important;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SLIDER ARROWS */
+
+.arrow {
+  opacity: 0.75;
+  transition:
+    opacity 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.4s var(--motion-ease);
+}
+
+.arrow:hover {
+  opacity: 1;
+  background: rgba(216, 184, 120, 0.18);
+  border-color: var(--gold);
+}
+
+.arrow.prev:hover {
+  transform: translate(-3px, -50%);
+}
+
+.arrow.next:hover {
+  transform: translate(3px, -50%);
+}
+
+/* SLIDER DOTS */
+
+.dots button {
+  transition:
+    width 0.45s var(--motion-ease),
+    background 0.35s ease,
+    transform 0.35s var(--motion-ease);
+}
+
+.dots button:hover {
+  transform: scale(1.12);
+}
+
+/* HIGHLIGHT BAR */
+
+.strip {
+  animation: stripReveal 1s 0.25s var(--motion-ease) backwards;
+}
+
+.strip li {
+  transition:
+    background 0.4s ease,
+    transform 0.45s var(--motion-ease),
+    box-shadow 0.4s ease;
+}
+
+.strip li:hover {
+  transform: translateY(-5px);
+  background: var(--cream);
+  box-shadow: 0 12px 25px rgba(11, 20, 56, 0.06);
+}
+
+.strip .icon {
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    transform 0.55s var(--motion-ease),
+    box-shadow 0.4s ease;
+}
+
+.strip li:hover .icon {
+  transform: rotate(-7deg) scale(1.07);
+  box-shadow: 0 8px 20px rgba(216, 184, 120, 0.2);
+}
+
+@keyframes stripReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SCROLL REVEAL */
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s ease,
+    transform 1s var(--motion-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* STAGGERED CARD ANIMATIONS */
+
+.reveal-visible .grid > .feature,
+.reveal-visible .grid > .card,
+.reveal-visible .grid > li {
+  animation: cardReveal 0.85s var(--motion-ease) backwards;
+}
+
+.reveal-visible .grid > :nth-child(1) {
+  animation-delay: 0.08s;
+}
+
+.reveal-visible .grid > :nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.reveal-visible .grid > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.reveal-visible .grid > :nth-child(4) {
+  animation-delay: 0.32s;
+}
+
+.reveal-visible .grid > :nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.reveal-visible .grid > :nth-child(6) {
+  animation-delay: 0.48s;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SECTION HEADINGS */
+
+.reveal-visible .heading > * {
+  animation: headingReveal 0.8s var(--motion-ease) backwards;
+}
+
+.reveal-visible .heading > :nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.reveal-visible .heading > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.reveal-visible .heading > :nth-child(3) {
+  animation-delay: 0.25s;
+}
+
+@keyframes headingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HOTEL & ROOM CARDS */
+
+.card {
+  transition:
+    transform 0.5s var(--motion-ease),
+    box-shadow 0.5s ease,
+    border-color 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(216, 184, 120, 0.65);
+  box-shadow: 0 22px 42px rgba(11, 20, 56, 0.13);
+}
+
+.card .photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.card .photo img {
+  transform: scale(1);
+  transition:
+    transform 1s var(--motion-ease),
+    filter 0.6s ease;
+}
+
+.card:hover .photo img {
+  transform: scale(1.06);
+  filter: brightness(1.04);
+}
+
+/* FEATURE CARDS */
+
+.feature {
+  transition:
+    transform 0.5s var(--motion-ease),
+    box-shadow 0.5s ease,
+    border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+.feature:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  background: #fffdf8;
+  box-shadow: 0 18px 36px rgba(11, 20, 56, 0.1);
+}
+
+.feature > span {
+  display: inline-block;
+  transition:
+    transform 0.5s var(--motion-ease),
+    color 0.4s ease;
+}
+
+.feature:hover > span {
+  transform: translateY(-3px) scale(1.1);
+  color: var(--gold);
+}
+
+/* GALLERY MOSAIC */
+
+.mosaic img {
+  transition:
+    transform 0.8s var(--motion-ease),
+    filter 0.6s ease;
+}
+
+.mosaic img:hover {
+  transform: scale(1.025);
+  filter: brightness(1.05);
+}
+
+/* GOLD HEADING LINE */
+
+.heading::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 20px auto 0;
+  background: var(--gold);
+  transform-origin: center;
+}
+
+.reveal-visible .heading::after {
+  animation: goldLineReveal 0.9s 0.25s var(--motion-ease) backwards;
+}
+
+@keyframes goldLineReveal {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* PREMIUM BUTTON EFFECT */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.4s var(--motion-ease),
+    box-shadow 0.4s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(130%);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(11, 20, 56, 0.2);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+/* ACCESSIBILITY IMAGE */
+
+.split-image {
+  transition:
+    transform 0.8s var(--motion-ease),
+    filter 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.split-image:hover {
+  transform: scale(1.02);
+  filter: brightness(1.04);
+  box-shadow: 0 18px 38px rgba(11, 20, 56, 0.12);
+}
+
+/* BANNER */
+
+.banner .btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(216, 184, 120, 0.18);
+}
+
+/* MOBILE ANIMATIONS */
+
+@media (max-width: 700px) {
+  .reveal-hidden {
+    transform: translateY(20px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.85s var(--motion-ease);
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+  }
+
+  .card:hover .photo img {
+    transform: scale(1.035);
+  }
+
+  .strip li:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .slide > img {
+    transform: none !important;
+  }
 }
