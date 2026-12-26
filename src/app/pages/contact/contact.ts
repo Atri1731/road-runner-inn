@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
@@ -10,31 +10,31 @@ import { RevealDirective } from '../../shared/reveal.directive';
   styleUrl: './contact.scss'
 })
 export class Contact {
-  scrollToContact(): void {
-    document.getElementById('contact-details')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-  }
-
   name = '';
   email = '';
   phone = '';
   message = '';
+  sent = false;
 
-  submitForm(): void {
-    const subject = encodeURIComponent(
-      `Website enquiry from ${this.name}`
-    );
+  scrollToContact(): void {
+    document.getElementById('contact-details')?.scrollIntoView({ behavior: 'smooth' });
+  }
 
+  submitForm(form: NgForm): void {
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      const first = Object.keys(form.controls).find(key => form.controls[key].invalid);
+      if (first) document.getElementById(first)?.focus();
+      return;
+    }
+
+    const subject = encodeURIComponent(`Website enquiry from ${this.name.trim()}`);
     const body = encodeURIComponent(
-      `Name: ${this.name}\n` +
-      `Email: ${this.email}\n` +
-      `Phone: ${this.phone}\n\n` +
-      `Message:\n${this.message}`
+      `Name: ${this.name.trim()}\nEmail: ${this.email.trim()}\n` +
+      `Phone: ${this.phone.trim()}\n\nMessage:\n${this.message.trim()}`
     );
 
-    window.location.href =
-      `mailto:info@ftdavisinn.com?subject=${subject}&body=${body}`;
+    this.sent = true;
+    window.location.href = `mailto:info@ftdavisinn.com?subject=${subject}&body=${body}`;
   }
 }

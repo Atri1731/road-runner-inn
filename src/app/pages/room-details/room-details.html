@@ -2,10 +2,9 @@
 <section class="room-details-page">
 
   <!-- HERO SECTION -->
-  <section class="room-hero"
-    [style.background-image]="'url(' + room.images[0] + ')'">
+  <section class="room-hero">
 
-    <div class="room-hero-overlay"></div>
+
 
     <div class="room-hero-content">
 
@@ -23,17 +22,16 @@
 
       <p>{{ room.subtitle }}</p>
 
-      <a href="#room-gallery" class="hero-button">
-        Explore Room <span>↓</span>
+      <a href="#room-gallery" class="hero-button"
+         (click)="gallery.scrollIntoView({ behavior: 'smooth' }); $event.preventDefault()">
+        Explore Room <span aria-hidden="true">↓</span>
       </a>
 
     </div>
 
     <div class="hero-bottom-label">
       <span>COMFORT</span>
-      <span>·</span>
       <span>RELAXATION</span>
-      <span>·</span>
       <span>HOSPITALITY</span>
     </div>
 
@@ -41,28 +39,33 @@
 
 
   <!-- ROOM GALLERY -->
-  <section class="room-gallery-section" id="room-gallery">
+  <section class="room-gallery-section" id="room-gallery" #gallery>
 
     <div class="room-container">
 
-      <div class="section-heading">
+      <div class="section-heading" appReveal>
         <span class="section-tag">A CLOSER LOOK</span>
         <h2>Discover Your <span>Space</span></h2>
         <p>Take a look at the comfortable spaces waiting for you.</p>
       </div>
 
-      <div class="room-gallery">
+      <div class="room-gallery" appReveal>
 
         <div class="gallery-main">
-          <img [src]="selectedImage" [alt]="room.name">
+          <!-- Recreated on each change so the new photo fades in -->
+          @for (current of [selectedImage]; track current) {
+            <img [src]="current" [alt]="room.name">
+          }
         </div>
 
         <div class="gallery-thumbnails">
 
           @for (image of room.images; track image) {
             <button
+              type="button"
               class="thumbnail"
               [class.active]="selectedImage === image"
+              [attr.aria-pressed]="selectedImage === image"
               (click)="changeImage(image)">
 
               <img [src]="image" [alt]="room.name + ' view'">
@@ -84,7 +87,7 @@
 
     <div class="room-container description-grid">
 
-      <div class="description-content">
+      <div class="description-content" appReveal>
 
         <span class="section-tag">YOUR HOME AWAY FROM HOME</span>
 
@@ -105,7 +108,7 @@
 
       </div>
 
-      <div class="room-info-card">
+      <div class="room-info-card" appReveal>
 
         <span class="section-tag">ROOM INFORMATION</span>
 
@@ -147,7 +150,7 @@
 
     <div class="room-container bathroom-content">
 
-      <div class="bathroom-text">
+      <div class="bathroom-text" appReveal>
         <span class="section-tag">PERSONAL COMFORT</span>
 
         <h2>Your Own Space to <span>Refresh</span></h2>
@@ -164,7 +167,7 @@
         </div>
       </div>
 
-      <div class="bathroom-image">
+      <div class="bathroom-image" appReveal>
         <img
           src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/116079028.jpg?k=8bb529622a835bcc9a0f49d0baa4ee41bc2c07e951a25fbdae308b17241aaafd&o="
           alt="Bathroom at the property">
@@ -178,7 +181,7 @@
   <!-- FINAL BOOKING SECTION -->
   <section class="room-booking-section">
 
-    <div class="room-container booking-content">
+    <div class="room-container booking-content" appReveal>
 
       <span class="section-tag">YOUR FORT DAVIS STAY</span>
 

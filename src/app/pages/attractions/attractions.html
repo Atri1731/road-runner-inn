@@ -1,10 +1,7 @@
-
 <main class="attractions-page">
 
   <!-- HERO SECTION -->
   <section class="attractions-hero">
-    <div class="hero-overlay"></div>
-
     <div class="hero-content">
       <span class="eyebrow">EXPLORE WEST TEXAS</span>
 
@@ -18,8 +15,9 @@
         discover memorable experiences just beyond your stay.
       </p>
 
-      <a href="#places" class="hero-button">
-        EXPLORE ATTRACTIONS <span>↓</span>
+      <a href="#places" class="hero-button"
+         (click)="places.scrollIntoView({ behavior: 'smooth' }); $event.preventDefault()">
+        EXPLORE ATTRACTIONS <span aria-hidden="true">↓</span>
       </a>
     </div>
 
@@ -47,7 +45,7 @@
   </section>
 
   <!-- ATTRACTIONS GRID -->
-  <section class="places-section" id="places">
+  <section class="places-section" id="places" #places>
 
     <div class="places-heading" appReveal>
       <div>
@@ -64,7 +62,7 @@
     <div class="places-grid">
 
       <!-- PLACE 1 -->
-      <article class="place-card" appReveal [appRevealDelay]="100">
+      <article class="place-card" appReveal [appRevealDelay]="0">
         <div class="place-image">
           <img
             src="/images/attraction-fort-davis.webp"
@@ -91,7 +89,7 @@
       </article>
 
       <!-- PLACE 2 -->
-      <article class="place-card" appReveal [appRevealDelay]="100">
+      <article class="place-card" appReveal [appRevealDelay]="150">
         <div class="place-image">
           <img
             src="/images/attraction-davis-mountains.webp"
@@ -118,7 +116,7 @@
       </article>
 
       <!-- PLACE 3 -->
-      <article class="place-card" appReveal [appRevealDelay]="100">
+      <article class="place-card" appReveal [appRevealDelay]="0">
         <div class="place-image">
           <img
             src="/images/attraction-observatory.webp"
@@ -145,7 +143,7 @@
       </article>
 
       <!-- PLACE 4 -->
-      <article class="place-card" appReveal [appRevealDelay]="100">
+      <article class="place-card" appReveal [appRevealDelay]="150">
         <div class="place-image">
           <img
             src="/images/attraction-desert-center.webp"
@@ -163,7 +161,7 @@
             Discover the fascinating desert environment,
             native plants, and natural landscapes of West Texas.
           </p>
-<a href="https://www.google.com/maps/dir/?api=1&destination=Chihuahuan+Desert+Nature+Center%2C Fort+Davis%2C+TX"
+<a href="https://www.google.com/maps/dir/?api=1&destination=Chihuahuan+Desert+Nature+Center%2C+Fort+Davis%2C+TX"
    target="_blank" rel="noopener noreferrer">
   GET DIRECTIONS <span>↗</span>
 </a>
@@ -187,7 +185,7 @@
       base for discovering the beauty of Fort Davis.
     </p>
 
-    <a href="/rooms">
+    <a routerLink="/rooms">
       EXPLORE OUR ROOMS <span>↗</span>
     </a>
   </section>

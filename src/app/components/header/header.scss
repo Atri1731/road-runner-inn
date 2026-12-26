@@ -1,10 +1,14 @@
-
 :host {
+  --navy: 11, 23, 64;
+  --accent: #c0291f;
+  --accent-dark: #9e1b13;
+  --accent-light: #ff8a7a;
+  --text: #f7f6f2;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   display: block;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  inset: 0 0 auto 0;
   z-index: 99999;
 }
 
@@ -14,50 +18,66 @@
   box-sizing: border-box;
 }
 
-/* MAIN HEADER */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+/* HEADER BAR */
 
 .main-header {
-  width: 100%;
   position: relative;
-  background: rgba(25, 24, 61, 0.97);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-  transition: all 0.35s ease;
-}
+  z-index: 2;
+  background: rgb(var(--navy));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 
+  &.scrolled {
+    background: rgba(var(--navy), 0.92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 
-.main-header.scrolled {
-  background: rgba(25, 24, 61, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    .header-container {
+      min-height: 72px;
+    }
+
+    .logo img {
+      height: 58px;
+    }
+  }
+
+  &.menu-open {
+    background: rgb(var(--navy));
+  }
 }
-/* HEADER CONTAINER */
 
 .header-container {
-  width: 100%;
-  max-width: 1500px;
-  min-height: 92px;
-  margin: 0 auto;
-  padding: 0 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  max-width: 1440px;
+  min-height: 88px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+  transition: min-height 0.3s var(--ease);
 }
 
 /* LOGO */
 
 .logo {
   display: flex;
-  align-items: center;
   flex-shrink: 0;
 
   img {
-    width: 155px;
-    height: 78px;
-    object-fit: contain;
     display: block;
+    width: 140px;
+    height: 70px;
+    object-fit: contain;
+    object-position: left center;
+    transition: height 0.3s var(--ease);
   }
 }
 
@@ -66,160 +86,157 @@
 .desktop-nav {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 1.5vw, 24px);
+  gap: clamp(0px, 0.5vw, 8px);
 
   a {
     position: relative;
-    color: rgba(255, 255, 255, 0.9);
-    text-decoration: none;
+    padding: 10px clamp(8px, 0.8vw, 14px);
+    color: rgba(255, 255, 255, 0.82);
     font-size: 14px;
     font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
     white-space: nowrap;
-    padding: 10px 0;
-    transition: color 0.3s ease;
+    border-radius: 6px;
+    transition: color 0.25s ease, background-color 0.25s ease;
 
     &::after {
       content: '';
       position: absolute;
-      left: 0;
-      bottom: 3px;
-      width: 0;
+      left: clamp(8px, 0.8vw, 14px);
+      right: clamp(8px, 0.8vw, 14px);
+      bottom: 2px;
       height: 2px;
-      background: #ffc91c;
-      transition: width 0.3s ease;
+      background: var(--accent-light);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease);
     }
 
-    &:hover,
+    &:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
     &.active {
-      color: #ffc91c;
+      color: #fff;
     }
 
     &:hover::after,
     &.active::after {
-      width: 100%;
+      transform: scaleX(1);
     }
   }
 }
 
-/* BOOKING BUTTON */
+/* ACTIONS */
 
-.book-btn {
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.book-btn,
+.mobile-book {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  background: #ffc91c;
-  color: #19183d;
-  padding: 14px 19px;
-  border: 1px solid #ffc91c;
-  border-radius: 5px;
-  text-decoration: none;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
   font-size: 14px;
   font-weight: 700;
+  text-decoration: none;
   white-space: nowrap;
-  flex-shrink: 0;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(255, 201, 28, 0.2);
+  border-radius: 999px;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 
   span {
-    transition: transform 0.3s ease;
+    transition: transform 0.25s ease;
   }
 
   &:hover {
-    background: #fff;
-    border-color: #fff;
-    transform: translateY(-2px);
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(192, 41, 31, 0.4);
 
     span {
-      transform: translate(3px, -3px);
+      transform: translate(2px, -2px);
     }
   }
 }
 
-/* MOBILE MENU BUTTON */
+.book-btn {
+  padding: 13px 22px;
+}
+
+/* MENU BUTTON */
 
 .menu-toggle {
   display: none;
-  width: 46px;
-  height: 46px;
-  padding: 10px;
-  background: transparent;
-  border: 1px solid rgba(255, 201, 28, 0.35);
-  border-radius: 5px;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
   cursor: pointer;
-  flex-shrink: 0;
 
   span {
-    display: block;
-    width: 24px;
+    position: absolute;
+    left: 11px;
+    width: 20px;
     height: 2px;
-    background: #ffc91c;
-    margin: 5px auto;
-    border-radius: 5px;
-    transition: all 0.3s ease;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s var(--ease), opacity 0.2s ease;
+
+    &:nth-child(1) { top: 14px; }
+    &:nth-child(2) { top: 20px; }
+    &:nth-child(3) { top: 26px; }
   }
 
-  &.open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  &.open span:nth-child(2) {
-    opacity: 0;
-  }
-
-  &.open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
+  &.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  &.open span:nth-child(2) { opacity: 0; }
+  &.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 }
 
-/* MOBILE NAVIGATION */
+/* MOBILE MENU (hidden on desktop) */
 
-.mobile-nav {
+.mobile-nav,
+.backdrop {
   display: none;
 }
 
-/* LAPTOP */
+/* SMALL LAPTOP */
 
-@media (max-width: 1200px) and (min-width: 901px) {
-  .header-container {
-    padding: 0 20px;
-    gap: 15px;
-  }
-
-  .logo img {
-    width: 125px;
-  }
-
-  .desktop-nav {
-    gap: 12px;
-
-    a {
-      font-size: 12px;
-    }
-  }
-
-  .book-btn {
-    padding: 12px;
-    font-size: 12px;
-  }
+@media (max-width: 1240px) and (min-width: 1101px) {
+  .header-container { gap: 12px; }
+  .logo img { width: 120px; }
+  .desktop-nav { gap: 0; }
+  .desktop-nav a { font-size: 13px; padding-inline: 8px; }
+  .desktop-nav a::after { left: 8px; right: 8px; }
+  .book-btn { padding: 11px 16px; font-size: 13px; }
 }
 
 /* TABLET AND MOBILE */
 
-@media (max-width: 900px) {
-  .header-container {
-    min-height: 78px;
-    padding: 0 25px;
+@media (max-width: 1100px) {
+  .header-container,
+  .main-header.scrolled .header-container {
+    min-height: 72px;
   }
 
-  .logo img {
-    width: 130px;
-    height: 68px;
+  .logo img,
+  .main-header.scrolled .logo img {
+    width: 120px;
+    height: 58px;
   }
 
-  .desktop-nav,
-  .header-container > .book-btn {
+  .desktop-nav {
     display: none;
   }
 
@@ -233,92 +250,160 @@
     position: absolute;
     top: 100%;
     left: 0;
-    width: 100%;
-    padding: 0 28px;
-    background: rgba(25, 24, 61, 0.98);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    max-height: 0;
-    overflow: hidden;
+    right: 0;
+    max-height: calc(100vh - 73px);
+    max-height: calc(100dvh - 73px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px clamp(16px, 3vw, 40px) 24px;
+    background: rgb(var(--navy));
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.3);
     visibility: hidden;
     opacity: 0;
-    transition:
-      max-height 0.4s ease,
-      padding 0.4s ease,
-      opacity 0.3s ease,
-      visibility 0.3s ease;
-
-    a {
-      display: block;
-      color: #fff;
-      text-decoration: none;
-      padding: 15px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 15px;
-      font-weight: 500;
-      transition: color 0.3s ease;
-
-      &:hover {
-        color: #ffc91c;
-      }
-    }
-
-    .mobile-book {
-      color: #ffc91c;
-      font-weight: 700;
-      border-bottom: none;
-      margin-top: 5px;
-    }
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.3s var(--ease), visibility 0.25s;
 
     &.active {
-      max-height: 550px;
-      padding: 12px 28px 22px;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    > a:not(.mobile-book) {
+      flex-shrink: 0;
+      padding: 15px 12px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid transparent;
+
+      &:hover,
+      &.active {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      &.active {
+        color: var(--accent-light);
+        border-left-color: var(--accent-light);
+      }
+    }
+  }
+
+  .mobile-book {
+    flex-shrink: 0;
+    margin-top: 18px;
+    padding: 15px 20px;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.5);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s;
+
+    &.show {
       visibility: visible;
       opacity: 1;
     }
   }
 }
 
-/* SMALL MOBILE */
+/* PHONES: booking button lives inside the menu */
 
-@media (max-width: 480px) {
-  .header-container {
-    min-height: 70px;
-    padding: 0 16px;
-  }
-
-  .logo img {
-    width: 115px;
-    height: 60px;
-  }
-
-  .menu-toggle {
-    width: 42px;
-    height: 42px;
-  }
-
-  .mobile-nav {
-    a {
-      font-size: 14px;
-      padding: 13px 0;
-    }
-
-    &.active {
-      padding: 10px 22px 20px;
-    }
+@media (max-width: 520px) {
+  .header-actions .book-btn {
+    display: none;
   }
 }
 
-/* VERY SMALL MOBILE */
-
 @media (max-width: 350px) {
-  .header-container {
-    padding: 0 12px;
-  }
-
-  .logo img {
+  .logo img,
+  .main-header.scrolled .logo img {
     width: 100px;
   }
+}
+
+/* ANIMATIONS */
+
+/* Page load: bar drops in, then logo, links and button follow */
+.main-header {
+  animation: drop-in 0.6s var(--ease) backwards;
+}
+
+.logo {
+  animation: fade-right 0.7s 0.2s var(--ease) backwards;
+}
+
+.desktop-nav a {
+  animation: fade-down 0.5s calc(0.25s + var(--i) * 60ms) var(--ease) backwards;
+}
+
+.header-actions {
+  animation: fade-left 0.7s 0.55s var(--ease) backwards;
+}
+
+/* Logo grows slightly on hover */
+.logo img {
+  transition: height 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.logo:hover img {
+  transform: scale(1.05);
+}
+
+/* Light sweep across the booking buttons */
+.book-btn,
+.mobile-book {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+    animation: shine 5s 1.5s ease-in-out infinite;
+  }
+}
+
+/* Mobile menu links slide in one by one */
+@media (max-width: 1100px) {
+  .mobile-nav.active > a {
+    animation: fade-right 0.45s calc(60ms + var(--i) * 45ms) var(--ease) backwards;
+  }
+}
+
+@keyframes drop-in {
+  from { transform: translateY(-100%); }
+}
+
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes fade-right {
+  from { opacity: 0; transform: translateX(-20px); }
+}
+
+@keyframes fade-left {
+  from { opacity: 0; transform: translateX(20px); }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  25%, 100% { transform: translateX(350%) skewX(-20deg); }
 }
 
 /* REDUCED MOTION */
@@ -327,7 +412,7 @@
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation: none !important;
   }
 }

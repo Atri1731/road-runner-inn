@@ -1,7 +1,5 @@
-
 <main class="home-page">
 
-  <!-- HOME HERO -->
   <section class="hero" id="home">
     <div class="hero-overlay"></div>
 
@@ -27,11 +25,11 @@
           target="_blank"
           rel="noopener noreferrer"
           class="primary-btn">
-          BOOK YOUR STAY <span>↗</span>
+          BOOK YOUR STAY <span aria-hidden="true">↗</span>
         </a>
 
         <a routerLink="/about" class="secondary-btn">
-          DISCOVER OUR HOTEL <span>→</span>
+          DISCOVER OUR HOTEL <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -42,75 +40,98 @@
     </div>
   </section>
 
-  <!-- HOME ABOUT PREVIEW -->
-  <section class="home-about">
-    <div class="home-about-container">
+  <section class="about">
+    <!-- <img src="/images/hotel-about.webp" alt="Road Runner Inn and Suites">
+      -->
+<figure class="about-photo" appReveal>
+  <img src="/images/hotel-about.webp" alt="Road Runner Inn and Suites">
+  <figcaption>FORT DAVIS, TEXAS</figcaption>
+</figure>
 
-      <div class="home-about-image">
-        <img
-          src="/images/hotel-about.webp"
-          alt="Road Runner Inn and Suites">
-
-        <div class="image-label">
-          <span>YOUR STAY IN</span>
-          <strong>FORT DAVIS, TEXAS</strong>
-        </div>
-      </div>
-
-      <div class="home-about-content">
-        <span class="section-tag">
-          <span class="tag-line"></span>
-          A PLACE TO FEEL AT HOME
-        </span>
-
-        <h2>
-          Comfort Meets
-          <em>West Texas Charm.</em>
-        </h2>
-
-        <p>
-          Welcome to Road Runner Inn & Suites, your comfortable
-          place to stay in Fort Davis, Texas. Enjoy convenient
-          facilities, welcoming hospitality and a relaxing
-          atmosphere while exploring the beauty of the
-          Davis Mountains.
-        </p>
-
-        <div class="about-highlights">
-          <div>
-            <span>01</span>
-            <strong>Comfortable Rooms</strong>
-          </div>
-
-          <div>
-            <span>02</span>
-            <strong>Convenient Amenities</strong>
-          </div>
-
-          <div>
-            <span>03</span>
-            <strong>Explore Fort Davis</strong>
-          </div>
-        </div>
-
-        <a routerLink="/about" class="about-link">
-          DISCOVER OUR STORY <span>↗</span>
-        </a>
-      </div>
-
+    <div class="about-text" appReveal>
+      <span class="eyebrow">A PLACE TO FEEL AT HOME</span>
+      <h2>Comfort Meets <em>West Texas Charm.</em></h2>
+      <p>Relax in Fort Davis and explore the beauty of the Davis Mountains from a welcoming base.</p>
+      <ul>
+        <li><strong>Free Hot Breakfast</strong>Start your morning well</li>
+        <li><strong>Free Wi-Fi</strong>Stay connected</li>
+        <li><strong>Seasonal Pool</strong>Cool off outdoors</li>
+        <li><strong>Fitness Center</strong>Keep your routine</li>
+      </ul>
+      <a class="btn navy" routerLink="/about">OUR STORY</a>
     </div>
   </section>
 
-  <!-- ROOMS -->
-  <app-rooms></app-rooms>
+  <section class="section white">
+    <div class="heading" appReveal>
+      <span class="eyebrow">STAY YOUR WAY</span>
+      <h2>Rest and <em>Recharge</em></h2>
+    </div>
+    <div class="cards">
+      <a class="card" routerLink="/rooms" appReveal>
+        <img src="/images/room-2.webp" alt="Comfortable guest room" loading="lazy">
+        <h3>Our Rooms</h3><span>VIEW ROOMS →</span>
+      </a>
+      <a class="card" routerLink="/amenities" appReveal [appRevealDelay]="120">
+        <img src="/images/amenities-breakfast.webp" alt="Breakfast area" loading="lazy">
+        <h3>Amenities</h3><span>SEE ALL →</span>
+      </a>
+      <a class="card" routerLink="/gallery" appReveal [appRevealDelay]="240">
+        <img src="/images/gallery-hero.webp" alt="Outdoor swimming pool" loading="lazy">
+        <h3>Photo Gallery</h3><span>TAKE A LOOK →</span>
+      </a>
+    </div>
+  </section>
 
-  <!-- AMENITIES -->
-  <app-amenities></app-amenities>
-<!-- ATTRACTIONS SECTION -->
-<app-attractions></app-attractions>
+  <section class="rv">
+    <div class="rv-photos">
+      <img src="https://ftdavisinn.com/wp-content/uploads/2025/08/RV-Park-3-1.webp" alt="Fort Davis RV Park" loading="lazy">
+      <img src="https://ftdavisinn.com/wp-content/uploads/2025/08/RV-Park-4-1.webp" alt="RV park mountain views" loading="lazy">
+      <img src="https://ftdavisinn.com/wp-content/uploads/2025/08/RV-Park-5.webp" alt="RV park sites" loading="lazy">
+    </div>
+    <div class="rv-text" appReveal>
+      <span class="eyebrow">FORT DAVIS RV PARK</span>
+      <h2>Bring Your <em>Home on Wheels.</em></h2>
+      <p>Your basecamp for exploring the Davis Mountains.</p>
+      <ul>
+        <li><strong>Easy Parking</strong>Pull-through and back-in sites</li>
+        <li><strong>Full Hookups</strong>Water, sewer and electric</li>
+        <li><strong>Comforts</strong>Restrooms, hot showers, laundry</li>
+        <li><strong>Pet Friendly</strong>Bring your companions</li>
+      </ul>
+      <a class="btn gold" target="_blank" rel="noopener noreferrer"
+         href="https://booking.hotelkeyapp.com/?#/booking/search?pc=0222&property_id=1267f346-d09e-41d5-8652-9206925123fb&url=https%3A%2F%2Fftdavisinn.com">RESERVE AN RV SITE ↗</a>
+    </div>
+  </section>
 
-<!-- CONTACT SECTION -->
-<app-contact></app-contact>
+  <section class="section white">
+    <div class="heading" appReveal>
+      <span class="eyebrow">EXPLORE THE AREA</span>
+      <h2>Nearby <em>Attractions</em></h2>
+    </div>
+    <div class="cards">
+      <a class="card" routerLink="/attractions" appReveal>
+        <img src="/images/attraction-observatory.webp" alt="McDonald Observatory" loading="lazy">
+        <h3>McDonald Observatory</h3><span>EXPLORE →</span>
+      </a>
+      <a class="card" routerLink="/attractions" appReveal [appRevealDelay]="120">
+        <img src="/images/attraction-davis-mountains.webp" alt="Davis Mountains State Park" loading="lazy">
+        <h3>Davis Mountains State Park</h3><span>EXPLORE →</span>
+      </a>
+      <a class="card" routerLink="/attractions" appReveal [appRevealDelay]="240">
+        <img src="/images/attraction-fort-davis.webp" alt="Fort Davis National Historic Site" loading="lazy">
+        <h3>Historic Fort Davis</h3><span>EXPLORE →</span>
+      </a>
+    </div>
+  </section>
 
-
+  <section class="cta" appReveal>
+    <span class="eyebrow">PLAN YOUR VISIT</span>
+    <h2>We’re Ready to <em>Welcome You.</em></h2>
+    <p>2201 TX-17, Fort Davis, TX 79734</p>
+    <div class="actions">
+      <a class="btn gold" href="tel:+14324262112">CALL +1 (432) 426-2112</a>
+      <a class="btn outline" routerLink="/contact">CONTACT US</a>
+    </div>
+  </section>
 </main>

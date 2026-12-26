@@ -1,260 +1,122 @@
-
 <main class="contact-page">
 
-  <!-- HERO -->
   <section class="contact-hero">
-    <div class="contact-hero-overlay"></div>
-
-    <div class="contact-hero-content" appReveal>
-      <span class="eyebrow">WE'RE HERE TO HELP</span>
-
-      <h1>Get in <em>Touch</em></h1>
-
-      <p>
-        Have a question about your stay, our rooms or RV park?
-        We'd love to hear from you.
-      </p>
-
-     <button
-  type="button"
-  class="hero-button"
-  (click)="scrollToContact()">
-  CONTACT US <span>↓</span>
-</button>
-    </div>
-
-    <div class="hero-bottom">
-      <span>ROAD RUNNER INN & SUITES</span>
-      <span>FORT DAVIS, TEXAS</span>
+    <div class="hero-content">
+      <div>
+        <span class="eyebrow">WE’RE HERE TO HELP</span>
+        <h1>Get in <em>Touch</em></h1>
+      </div>
+      <div class="hero-side">
+        <p>Have a question about your stay, our rooms or RV park? We’d love to hear from you.</p>
+        <button type="button" class="hero-button" (click)="scrollToContact()">
+          CONTACT US <span aria-hidden="true">↓</span>
+        </button>
+      </div>
     </div>
   </section>
 
-
-  <!-- INTRO -->
   <section class="contact-intro" appReveal>
-    <span class="section-tag">LET'S CONNECT</span>
-
-    <h2>We're Just a <em>Message Away</em></h2>
-
-    <p>
-      Whether you're planning a getaway or need assistance
-      with your reservation, our team is ready to help.
-    </p>
-
-    <div class="gold-line"></div>
+    <span class="eyebrow">LET’S CONNECT</span>
+    <h2>We’re Just a <em>Message Away</em></h2>
+    <p>Whether you’re planning a getaway or need help with your reservation, our team is ready.</p>
   </section>
 
-
-  <!-- CONTACT DETAILS + FORM -->
   <section class="contact-main" id="contact-details">
-
-    <div class="contact-information" appReveal>
-
-      <span class="section-tag">CONTACT INFORMATION</span>
-
-      <h2>We'd Love to <em>Hear From You</em></h2>
-
-      <p class="info-description">
-        Reach out to us using any of the details below.
-        We look forward to welcoming you to Fort Davis.
-      </p>
-
-      <div class="info-card" appReveal [appRevealDelay]="100">
-
-        <div class="info-icon">⌖</div>
-
-        <div>
-          <span>OUR LOCATION</span>
-          <h3>Visit Our Inn</h3>
-          <p>2201 TX-17, Fort Davis, TX 79734, USA</p>
-
-          <a
-            href="https://www.google.com/maps/dir/?api=1&destination=2201+TX-17%2C+Fort+Davis%2C+TX+79734"
-            target="_blank"
-            rel="noopener noreferrer">
-            GET DIRECTIONS ↗
-          </a>
-        </div>
-
+    <div class="info-list">
+      <div class="info-card" appReveal [appRevealDelay]="0">
+        <span class="eyebrow">OUR LOCATION</span>
+        <h3>Visit Our Inn</h3>
+        <p>2201 TX-17, Fort Davis, TX 79734, USA</p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=2201+TX-17%2C+Fort+Davis%2C+TX+79734"
+           target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
       </div>
-
-<div class="info-card" appReveal [appRevealDelay]="220">
-        <div class="info-icon">☎</div>
-
-        <div>
-          <span>GIVE US A CALL</span>
-          <h3>Phone</h3>
-          <p>+1 (432) 426-2112</p>
-
-          <a href="tel:+14324262112">
-            CALL NOW ↗
-          </a>
-        </div>
-
+      <div class="info-card" appReveal [appRevealDelay]="120">
+        <span class="eyebrow">GIVE US A CALL</span>
+        <h3>Phone</h3>
+        <p>+1 (432) 426-2112</p>
+        <a href="tel:+14324262112">CALL NOW ↗</a>
       </div>
-
-
-<div class="info-card" appReveal [appRevealDelay]="340">
-
-        <div class="info-icon">✉</div>
-
-        <div>
-          <span>DROP US AN EMAIL</span>
-          <h3>Email</h3>
-          <p>info@ftdavisinn.com</p>
-
-          <a href="mailto:info@ftdavisinn.com">
-            SEND EMAIL ↗
-          </a>
-        </div>
-
+      <div class="info-card" appReveal [appRevealDelay]="240">
+        <span class="eyebrow">DROP US AN EMAIL</span>
+        <h3>Email</h3>
+        <p>info&#64;ftdavisinn.com</p>
+        <a href="mailto:info@ftdavisinn.com">SEND EMAIL ↗</a>
       </div>
-
-
-      <div class="contact-note" appReveal>
-        <span>✦</span>
-        <p>
-          Planning a visit? Contact us for assistance with
-          your room or RV park reservation.
-        </p>
-      </div>
-
     </div>
 
+    <div class="form-card" appReveal>
+      <span class="eyebrow">SEND AN ENQUIRY</span>
+      <h2>Write Us a <em>Message</em></h2>
 
-    <!-- CONTACT FORM -->
-    <div class="contact-form-wrapper" appReveal>
-
-      <div class="form-heading">
-        <span class="section-tag">SEND AN ENQUIRY</span>
-        <h2>Write Us a <em>Message</em></h2>
-        <p>Fill in the details below and we'll be happy to hear from you.</p>
-      </div>
-
-      <form #contactForm="ngForm" (ngSubmit)="submitForm()">
-
+      <form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)" novalidate>
         <div class="form-row">
-
           <div class="form-group">
             <label for="name">Your Name *</label>
-
-            <input
-              id="name"
-              type="text"
-              name="name"
-              [(ngModel)]="name"
-              placeholder="Enter your name"
-              required>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="60"
+              [(ngModel)]="name" #nameField="ngModel" required pattern="^\s*[^0-9<>\s][^0-9<>]+$"
+              [attr.aria-invalid]="nameField.invalid && (nameField.touched || contactForm.submitted)">
+            @if (nameField.invalid && (nameField.touched || contactForm.submitted)) {
+              <small class="error" role="alert">
+                {{ nameField.errors?.['required'] ? 'Enter your name.' : 'Use at least 2 characters and no numbers.' }}
+              </small>
+            }
           </div>
 
           <div class="form-group">
             <label for="email">Email Address *</label>
-
-            <input
-              id="email"
-              type="email"
-              name="email"
-              [(ngModel)]="email"
-              placeholder="Enter your email"
-              required
-              email>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="100"
+              [(ngModel)]="email" #emailField="ngModel" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+              [attr.aria-invalid]="emailField.invalid && (emailField.touched || contactForm.submitted)">
+            @if (emailField.invalid && (emailField.touched || contactForm.submitted)) {
+              <small class="error" role="alert">
+                {{ emailField.errors?.['required'] ? 'Enter your email address.' : 'Enter an email like name&#64;example.com.' }}
+              </small>
+            }
           </div>
-
         </div>
-
 
         <div class="form-group">
-          <label for="phone">Phone Number</label>
-
-          <input
-            id="phone"
-            type="tel"
-            name="phone"
-            [(ngModel)]="phone"
-            placeholder="Enter your phone number">
+          <label for="phone">Phone Number (optional)</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25"
+            [(ngModel)]="phone" #phoneField="ngModel" pattern="^\s*\+?(?:[\s().\-]*\d){7,15}[\s().\-]*$"
+            [attr.aria-invalid]="phoneField.invalid && (phoneField.touched || contactForm.submitted)">
+          @if (phoneField.invalid && (phoneField.touched || contactForm.submitted)) {
+            <small class="error" role="alert">Enter 7 to 15 digits, for example +1 432 426 2112.</small>
+          }
         </div>
-
 
         <div class="form-group">
           <label for="message">Your Message *</label>
-
-          <textarea
-            id="message"
-            name="message"
-            [(ngModel)]="message"
-            rows="6"
-            placeholder="How can we help you?"
-            required></textarea>
+          <textarea id="message" name="message" rows="6" maxlength="1000"
+            [(ngModel)]="message" #messageField="ngModel" required pattern="^\s*\S[\s\S]{8,}\S\s*$"
+            [attr.aria-invalid]="messageField.invalid && (messageField.touched || contactForm.submitted)"></textarea>
+          <small class="count">{{ message.length }}/1000</small>
+          @if (messageField.invalid && (messageField.touched || contactForm.submitted)) {
+            <small class="error" role="alert">Write a message of at least 10 characters.</small>
+          }
         </div>
 
+        <button type="submit" class="submit-button">SEND MESSAGE <span aria-hidden="true">↗</span></button>
 
-        <button
-          type="submit"
-          class="submit-button"
-          [disabled]="!contactForm.valid">
-          SEND MESSAGE <span>↗</span>
-        </button>
-
-        <p class="form-note">
-          Your email application will open with your message ready to send.
+        <p class="form-note" role="status">
+          {{ sent ? 'Now press send in your email app to deliver your message.' : 'Your email app will open with your message ready to send.' }}
         </p>
-
       </form>
-
     </div>
-
   </section>
 
-
-  <!-- MAP -->
-  <section class="location-section">
-
-    <div class="location-heading" appReveal>
-      <span class="section-tag">FIND YOUR WAY HERE</span>
-      <h2>Visit Us in <em>Fort Davis</em></h2>
-      <p>
-        Find us along TX-17 and enjoy the peaceful surroundings
-        of the Davis Mountains.
-      </p>
-    </div>
-
-    <div class="map-wrapper" appReveal>
-      <iframe
-        src="https://www.google.com/maps?q=2201%20TX-17%2C%20Fort%20Davis%2C%20TX%2079734&output=embed"
-        width="100%"
-        height="420"
-        style="border:0"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="Road Runner Inn location map">
-      </iframe>
-    </div>
-
+  <section class="map-section" appReveal>
+    <span class="eyebrow">FIND YOUR WAY HERE</span>
+    <h2>Visit Us in <em>Fort Davis</em></h2>
+    <iframe src="https://www.google.com/maps?q=2201%20TX-17%2C%20Fort%20Davis%2C%20TX%2079734&output=embed"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Road Runner Inn location map"></iframe>
   </section>
 
-
-  <!-- FINAL CTA -->
-  <section class="contact-cta">
-
-    <div class="cta-content" appReveal>
-      <span class="section-tag">YOUR TEXAS GETAWAY AWAITS</span>
-
-      <h2>Ready for a <em>Relaxing Stay?</em></h2>
-
-      <p>
-        Make your next visit to Fort Davis memorable.
-        We can't wait to welcome you.
-      </p>
-
-      <a
-        href="https://booking.hotelkeyapp.com/?#/booking/select-rooms?pc=0222&property_id=1267f346-d09e-41d5-8652-9206925123fb&url=https%3A%2F%2Fftdavisinn.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="cta-button">
-        BOOK YOUR STAY <span>↗</span>
-      </a>
-    </div>
-
+  <section class="contact-cta" appReveal>
+    <span class="eyebrow">YOUR TEXAS GETAWAY AWAITS</span>
+    <h2>Ready for a<br><em>Relaxing Stay?</em></h2>
+    <p>Make your next visit to Fort Davis memorable. We can’t wait to welcome you.</p>
+    <a href="https://booking.hotelkeyapp.com/?#/booking/select-rooms?pc=0222&property_id=1267f346-d09e-41d5-8652-9206925123fb&url=https%3A%2F%2Fftdavisinn.com"
+       target="_blank" rel="noopener noreferrer">BOOK YOUR STAY <span aria-hidden="true">↗</span></a>
   </section>
-
 </main>

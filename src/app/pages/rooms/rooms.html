@@ -1,7 +1,5 @@
-
 <!-- ROOMS HERO -->
 <section class="rooms-hero">
-  <div class="rooms-hero-overlay"></div>
 
   <div class="rooms-hero-content" appReveal>
 
@@ -17,21 +15,20 @@
       recharge and feel at home during your stay.
     </p>
 
-    <a href="#room-list" class="rooms-hero-btn">
-      EXPLORE OUR ROOMS <span>↓</span>
+    <a href="#room-list" class="rooms-hero-btn"
+       (click)="roomList.scrollIntoView({ behavior: 'smooth' }); $event.preventDefault()">
+      EXPLORE OUR ROOMS <span aria-hidden="true">↓</span>
     </a>
   </div>
 
   <div class="rooms-hero-bottom">
-    <span>RELAX</span>
-    <span>·</span>
-    <span>UNWIND</span>
-    <span>·</span>
-    <span>FEEL AT HOME</span>
+    <span class="pill">RELAX</span>
+    <span class="pill">UNWIND</span>
+    <span class="pill">FEEL AT HOME</span>
   </div>
 </section>
 
-<section class="rooms-section" id="room-list">
+<section class="rooms-section" id="room-list" #roomList>
 
   <div class="rooms-container">
 
@@ -49,9 +46,9 @@
     <div class="rooms-grid">
 
       <!-- Standard Room -->
-      <article class="room-card" appReveal  [appRevealDelay]="150">
+      <article class="room-card" appReveal>
         <div class="room-image">
-          <img src="/images/room-1.webp" alt="Comfortable hotel room">
+          <img src="/images/room-1.webp" alt="Comfortable hotel room" loading="lazy">
           <span class="room-label">COMFORT</span>
         </div>
 
@@ -70,16 +67,16 @@
             <span>✦ Air Conditioning</span>
           </div>
 
-<a routerLink="/rooms/standard" class="room-btn">
-  View Details <span>↗</span>
-</a>
+          <a routerLink="/rooms/standard" class="room-btn">
+            View Details <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </article>
 
       <!-- Double Queen Room -->
-  <article class="room-card" appReveal [appRevealDelay]="500">
+      <article class="room-card" appReveal [appRevealDelay]="120">
         <div class="room-image">
-          <img src="/images/room-2.webp" alt="Spacious hotel room">
+          <img src="/images/room-2.webp" alt="Spacious hotel room" loading="lazy">
           <span class="room-label">SPACIOUS</span>
         </div>
 
@@ -98,16 +95,16 @@
             <span>✦ Air Conditioning</span>
           </div>
 
-        <a routerLink="/rooms/double-queen" class="room-btn">
-  View Details <span>↗</span>
-</a>
+          <a routerLink="/rooms/double-queen" class="room-btn">
+            View Details <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </article>
 
       <!-- King Room -->
-<article class="room-card" appReveal [appRevealDelay]="850">
+      <article class="room-card" appReveal [appRevealDelay]="240">
         <div class="room-image">
-          <img src="/images/room-3.webp" alt="Hotel king room">
+          <img src="/images/room-3.webp" alt="Hotel king room" loading="lazy">
           <span class="room-label">RELAX</span>
         </div>
 
@@ -125,9 +122,10 @@
             <span>✦ Private Bathroom</span>
             <span>✦ Air Conditioning</span>
           </div>
-<a routerLink="/rooms/king" class="room-btn">
-  View Details <span>↗</span>
-</a>
+
+          <a routerLink="/rooms/king" class="room-btn">
+            View Details <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </article>
 

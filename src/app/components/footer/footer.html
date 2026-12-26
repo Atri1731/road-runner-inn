@@ -1,115 +1,49 @@
-
 <footer class="site-footer">
 
-  <!-- MAIN FOOTER -->
-  <div class="footer-main">
+  <div class="footer-wrap footer-cta">
+    <h2>Plan your stay in Fort Davis</h2>
+    <a class="book" target="_blank" rel="noopener noreferrer"
+       href="https://booking.hotelkeyapp.com/?#/booking/select-rooms?pc=0222&property_id=1267f346-d09e-41d5-8652-9206925123fb&url=https%3A%2F%2Fftdavisinn.com">
+      Book your stay <span aria-hidden="true">↗</span>
+    </a>
+  </div>
 
-    <!-- BRAND -->
-    <div class="footer-brand">
-
+  <div class="footer-wrap footer-main">
+    <div>
       <a routerLink="/" class="footer-logo">
         <img src="/images/road-runner-logo.svg" alt="Road Runner Inn & Suites">
       </a>
-
-      <h2>Road Runner <em>Inn & Suites</em></h2>
-
-      <p>
-        Your comfortable getaway in the heart of Fort Davis, Texas.
-        Enjoy a relaxing stay, friendly hospitality and the beauty
-        of the Davis Mountains.
-      </p>
-
-      <div class="footer-location">
-        <span>✦</span>
-        <span>FORT DAVIS, TEXAS</span>
-      </div>
-
+      <p>A comfortable base for exploring Fort Davis and the Davis Mountains.</p>
     </div>
 
-
-    <!-- QUICK LINKS -->
-    <div class="footer-links">
-
+    <nav aria-label="Footer">
       <h3>Explore</h3>
+      <ul class="links">
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/about">About Us</a></li>
+        <li><a routerLink="/rooms">Rooms & Suites</a></li>
+        <li><a routerLink="/amenities">Amenities</a></li>
+        <li><a routerLink="/gallery">Gallery</a></li>
+        <li><a routerLink="/attractions">Attractions</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+      </ul>
+    </nav>
 
-      <a routerLink="/">Home</a>
-      <a routerLink="/about">About Us</a>
-      <a routerLink="/rooms">Rooms & Suites</a>
-      <a routerLink="/amenities">Amenities</a>
-      <a routerLink="/gallery">Gallery</a>
-      <a routerLink="/attractions">Attractions</a>
-      <a routerLink="/contact">Contact</a>
-
-    </div>
-
-
-    <!-- CONTACT -->
-    <div class="footer-contact">
-
-      <h3>Get in Touch</h3>
-
-      <div class="footer-contact-item">
-        <span class="contact-icon">⌖</span>
-        <p>
-          2201 TX-17,<br>
-          Fort Davis, TX 79734, USA
-        </p>
-      </div>
-
-      <div class="footer-contact-item">
-        <span class="contact-icon">☎</span>
-        <a href="tel:+14324262112">
-          +1 (432) 426-2112
+    <div>
+      <h3>Contact</h3>
+      <address>
+        <a target="_blank" rel="noopener noreferrer"
+           href="https://www.google.com/maps/dir/?api=1&destination=2201+TX-17%2C+Fort+Davis%2C+TX+79734">
+          2201 TX-17<br>Fort Davis, TX 79734, USA
         </a>
-      </div>
-
-      <div class="footer-contact-item">
-        <span class="contact-icon">✉</span>
-        <a href="mailto:info@ftdavisinn.com">
-          info@ftdavisinn.com
-        </a>
-      </div>
-
+        <a href="tel:+14324262112">+1 (432) 426-2112</a>
+        <a href="mailto:info@ftdavisinn.com">info&#64;ftdavisinn.com</a>
+      </address>
     </div>
-
-
-    <!-- BOOKING CTA -->
-    <div class="footer-booking">
-
-      <span class="footer-label">PLAN YOUR NEXT GETAWAY</span>
-
-      <h3>Make Your Stay <em>Memorable</em></h3>
-
-      <p>
-        Experience comfort and discover the beauty of Fort Davis.
-        We look forward to welcoming you.
-      </p>
-
-      <a
-        href="https://booking.hotelkeyapp.com/?#/booking/select-rooms?pc=0222&property_id=1267f346-d09e-41d5-8652-9206925123fb&url=https%3A%2F%2Fftdavisinn.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="footer-booking-btn">
-        BOOK YOUR STAY <span>↗</span>
-      </a>
-
-    </div>
-
   </div>
 
-
-  <!-- FOOTER BOTTOM -->
-  <div class="footer-bottom">
-
-    <p>
-      © {{ currentYear }} Road Runner Inn & Suites.
-      All Rights Reserved.
-    </p>
-
-    <p class="footer-bottom-location">
-      MADE FOR YOUR COMFORT <span>✦</span> FORT DAVIS, TEXAS
-    </p>
-
+  <div class="footer-wrap footer-bottom">
+    <span>© {{ currentYear }} Road Runner Inn & Suites. All rights reserved.</span>
+    <span>Fort Davis, Texas</span>
   </div>
-
 </footer>
